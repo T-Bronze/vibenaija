@@ -1,0 +1,36 @@
+<%- include('layout', { title: title, description: description, q: '' }) %>
+
+<h1>Fetch Movie from OMDb</h1>
+<form id="fetch-form" class="admin-form">
+  <label for="title">Movie Title</label>
+  <input type="text" id="title" name="title" required>
+  <button type="submit">Fetch Movie</button>
+</form>
+<div id="fetch-result"></div>
+
+<script>
+  document.getElementById('fetch-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = e.target.elements.title.value;
+    const resultDiv = document.getElementById('fetch-result');
+    resultDiv.innerHTML = 'Fetching...';
+
+    try {
+      const response = await fetch('/api/fetch', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ title })
+      });
+      const data = await response.json();
+      if (data.success) {
+        resultDiv.innerHTML = `<p>Movie fetched successfully! <a href="/movie/${data.slug}">View Movie</a></p>`;
+      } else {
+        resultDiv.innerHTML = `<p>Error: ${data.message}</p>`;
+      }
+    } catch (error) {
+      resultDiv.innerHTML = '<p>An error occurred.</p>';
+    }
+  });
+</script>

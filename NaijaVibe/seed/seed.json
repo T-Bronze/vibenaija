@@ -1,0 +1,26 @@
+{
+  "movies": [
+    {
+      "title": "The Redemption",
+      "genres": [
+        "Action",
+        "Drama"
+      ],
+      "release_year": 2021,
+      "description": "A former Marine seeks redemption by protecting a young girl from a ruthless cartel.",
+      "download_path": "/movies/the_redemption.mp4",
+      "cover_path": "/covers/sample1.jpg"
+    },
+    {
+      "title": "Cybernetic City",
+      "genres": [
+        "Sci-Fi",
+        "Thriller"
+      ],
+      "release_year": 2023,
+      "description": "In a futuristic city, a detective uncovers a conspiracy that could change humanity forever.",
+      "download_path": "/movies/cybernetic_city.mp4",
+      "cover_path": "/covers/sample2.jpg"
+    }
+  ]
+}

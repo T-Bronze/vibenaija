@@ -1,0 +1,12 @@
+<%- include('layout', { title: `${genre.name} Movies`, description: `Browse movies in the ${genre.name} genre.`, q: '' }) %>
+
+<h1><%= genre.name %> Movies</h1>
+<div class="movie-grid">
+  <% items.forEach(item => { %>
+    <a href="/movie/<%= item.slug %>" class="movie-card">
+      <img src="<%= item.cover_path %>" alt="<%= item.title %>">
+      <h3><%= item.title %></h3>
+      <p><%= item.release_year %></p>
+    </a>
+  <% }) %>
+</div>

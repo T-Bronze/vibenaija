@@ -1,0 +1,18 @@
+<%- include('layout', { title: title, description: description, q: '' }) %>
+
+<div class="movie-details">
+  <div class="movie-header">
+    <img src="<%= item.cover_path %>" alt="<%= item.title %>" class="movie-cover">
+    <div class="movie-info">
+      <h1><%= item.title %></h1>
+      <p class="release-year"><%= item.release_year %></p>
+      <div class="genres">
+        <% genres.forEach(genre => { %>
+          <a href="/genre/<%= genre.slug %>" class="genre-tag"><%= genre.name %></a>
+        <% }) %>
+      </div>
+      <p class="description"><%= item.description %></p>
+      <a href="/download/<%= item.slug %>" class="download-btn">Download Movie</a>
+    </div>
+  </div>
+</div>

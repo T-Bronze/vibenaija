@@ -1,0 +1,17 @@
+<%- include('layout', { title: title, description: description, q: q }) %>
+
+<h1><%= heading %></h1>
+
+<% if (items.length > 0) { %>
+  <div class="movie-grid">
+    <% items.forEach(item => { %>
+      <a href="/movie/<%= item.slug %>" class="movie-card">
+        <img src="<%= item.cover_path %>" alt="<%= item.title %>">
+        <h3><%= item.title %></h3>
+        <p><%= item.release_year %></p>
+      </a>
+    <% }) %>
+  </div>
+<% } else { %>
+  <p>No movies found.</p>
+<% } %>

@@ -1,0 +1,8 @@
+<%- include('layout', { title: 'Genres', description: 'Browse movies by genre.', q: '' }) %>
+
+<h1>Genres</h1>
+<ul class="genre-list">
+  <% genres.forEach(genre => { %>
+    <li><a href="/genre/<%= genre.slug %>"><%= genre.name %></a></li>
+  <% }) %>
+</ul>

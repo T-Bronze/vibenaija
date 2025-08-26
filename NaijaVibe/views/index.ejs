@@ -1,0 +1,32 @@
+<%- include('layout', { title: title, description: description, q: '' }) %>
+
+<section class="hero">
+  <h1>Welcome to MovieVibe</h1>
+  <p>Stream and download the latest movies.</p>
+</section>
+
+<section class="movies">
+  <h2>Latest Movies</h2>
+  <div class="movie-grid">
+    <% latest.forEach(item => { %>
+      <a href="/movie/<%= item.slug %>" class="movie-card">
+        <img src="<%= item.cover_path %>" alt="<%= item.title %>">
+        <h3><%= item.title %></h3>
+        <p><%= item.release_year %></p>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="movies">
+  <h2>Trending Movies</h2>
+  <div class="movie-grid">
+    <% trending.forEach(item => { %>
+      <a href="/movie/<%= item.slug %>" class="movie-card">
+        <img src="<%= item.cover_path %>" alt="<%= item.title %>">
+        <h3><%= item.title %></h3>
+        <p><%= item.release_year %></p>
+      </a>
+    <% }) %>
+  </div>
+</section>
